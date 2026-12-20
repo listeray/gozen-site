@@ -1,8 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GoZen 隐私政策 | Privacy Policy</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="./"><img src="icon.png" alt="" width="44" height="44">GoZen</a><nav><a href="#zh">中文</a><a href="#en" lang="en">English</a></nav></header>
-<main><article id="zh"><small>ANDROID　/　COM.GOZEN.APP</small>
+<title>GoZen 隐私政策 | Privacy Policy</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><style>
+/* Keep both language links usable even when scripts are disabled. */
+nav{gap:2px;background:#e7ede6;padding:4px;border-radius:26px}
+nav a{padding:9px 15px;line-height:1.5;border-radius:22px;font-weight:600}
+nav a:focus-visible{outline:2px solid #97532a;outline-offset:3px}
+#en:not(:target) ~ main [lang="en"],#en:target ~ main [lang="zh-CN"]{display:none}
+#en:target ~ header [href="#en"],#en:not(:target) ~ header [href="#zh"]{background:#124c42;color:white}
+main article+article{border:0;padding:0}
+@media(max-width:370px){nav a{padding:10px}header{gap:4px;flex-wrap:wrap}}
+</style>
+</head>
+<body><div id="zh"></div><div id="en"></div><header><a class="logo" href="./"><img src="icon.png" alt="" width="44" height="44">GoZen</a><nav aria-label="语言 / Language"><a href="#zh" lang="zh-CN">中文</a><a href="#en" lang="en">English</a></nav></header>
+<main><article lang="zh-CN"><small>ANDROID　/　COM.GOZEN.APP</small>
 <h1>GoZen 隐私政策</h1><p>开发者 SmallOrange · 生效日期 2026 年 12 月 20 日</p>
 <p>本政策适用于 GoZen 安卓应用（com.gozen.app）及本网站。隐私咨询请发邮件至 <a href="mailto:ryan_tag@outlook.com">ryan_tag@outlook.com</a>。</p>
 <h2>在本机下棋和练习</h2>
@@ -25,7 +35,7 @@
 <p>清除应用数据不会删除已发送的邮件。你可以随时从原联系邮箱向上方地址申请删除往来邮件及附件，注明原邮件的日期和主题即可。我们核实请求后，会删除 SmallOrange 邮箱中的相关邮件及附件，法律要求保留的部分除外。你自己邮箱中的副本需要另行删除。</p>
 <h2>政策更新</h2>
 <p>如果 GoZen 的功能或数据处理方式发生变化，我们会在本页发布修订内容，并更新页首的生效日期。你可以通过本页查看最新版本。</p></article>
-<article id="en" lang="en"><small>ANDROID　/　COM.GOZEN.APP</small><h1>GoZen Privacy Policy</h1>
+<article lang="en"><small>ANDROID　/　COM.GOZEN.APP</small><h1>GoZen Privacy Policy</h1>
 <p>Developer SmallOrange · Effective December 20, 2026</p>
 <p>This policy covers GoZen for Android (com.gozen.app) and this website. Direct privacy questions to <a href="mailto:ryan_tag@outlook.com">ryan_tag@outlook.com</a>.</p>
 <h2>Playing on your device</h2><p>No GoZen account is required. Game records, practice progress, preferences and daily usage counts are stored locally to resume games, track practice and manage free limits. AI play, game review and board recognition run on your device. GoZen uses no advertising or behavioral analytics services.</p>
@@ -42,4 +52,18 @@
 <p>Clearing app storage does not delete sent emails. You can request deletion of messages and attachments at any time by writing to the address above from the email account you originally used. Include the date and subject of the original message. After verifying the request, we will delete the relevant messages and attachments from the SmallOrange mailbox, except where retention is required by law. You need to delete copies in your own mailbox separately.</p>
 <h2>Policy updates</h2>
 <p>When GoZen features or data practices change, we will publish revisions here and update the effective date at the top of this policy. This page shows the current version.</p></article></main>
-<footer><a href="./">← GoZen</a>SmallOrange</footer></body></html>
+<footer><a href="./">← GoZen</a>SmallOrange</footer>
+<script>
+function syncLanguage() {
+  const english = location.hash === '#en';
+  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.title = english ? 'GoZen Privacy Policy' : 'GoZen 隐私政策';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === (english ? '#en' : '#zh')) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', syncLanguage);
+syncLanguage();
+</script>
+</body></html>
