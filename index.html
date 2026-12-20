@@ -2,14 +2,47 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoZen · 离线围棋与 AI 复盘</title>
 <meta name="description" content="在 Android 手机上离线下围棋，拍照导入棋局，用 AI 复盘，或与朋友局域网对弈。">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
-<body>
-<header><a class="logo" href="./"><img src="icon.png" alt="" width="44" height="44">GoZen</a><nav><a href="#english" lang="en">English</a><a href="privacy.html">隐私政策</a></nav></header>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><style>
+html{background:radial-gradient(ellipse 60% 520px at 80% 210px,#ede6d4,transparent),#faf8f1}
+body{background:none}
+#en:target ~ * [lang="zh-CN"],#en:not(:target) ~ * [lang="en"]{display:none}
+nav{gap:2px;background:#e5ebe3;padding:4px;border-radius:28px}
+nav a{padding:7px 16px;border-radius:24px}
+#en:target ~ header [href="#en"],#en:not(:target) ~ header [href="#zh"]{background:#124c42;color:white}
+.hero{grid-template-columns:1.18fr 1fr;gap:7%;padding:clamp(48px,7vw,86px) 0}
+h1{font-size:clamp(36px,5.2vw,66px);line-height:1.22;margin:24px 0}
+h1 em{color:#936039;font-style:normal}
+.hero p{max-width:27em;font-size:18px}
+.actions{display:flex;gap:25px;align-items:center;margin-top:30px;font-size:16px}
+.cta{margin:0}
+figure{margin:0;min-width:0}
+.board{display:block;width:94%;max-width:425px;transform:none;border-radius:4%;background:repeating-linear-gradient(91deg,#ab692108 0 2px,transparent 3px 9px),linear-gradient(115deg,#f8dca6,#e6b676)}
+.controls{margin:28px auto 0;display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.controls[hidden]{display:none}
+button{width:44px;height:44px;border-radius:50%;border:1px solid #16463e40;color:inherit;background:#fff9;font:20px system-ui;cursor:pointer}
+button:enabled:hover{background:#16463e;color:white}
+button:disabled{opacity:.4;cursor:default}
+#features{border-top:1px solid #163f3833;padding:54px 0 10px}
+h2{font-size:clamp(28px,3.7vw,44px);margin:12px 0 30px}
+.gallery{gap:24px}
+.gallery img{height:auto;box-shadow:0 9px 22px #18392d12}
+h3{margin:18px 0 4px;font-size:22px}
+figcaption p{font-size:16px;margin:0}
+aside{margin-top:52px;padding:32px;border-radius:22px;background:#123f37;color:white}
+aside h2{font-size:26px;margin:0}
+aside p,aside a{color:#ebf1e8}
+aside p{max-width:52em}
+:focus-visible{outline:3px solid #c98743;outline-offset:4px}
+@media(max-width:760px){.hero,.gallery{grid-template-columns:1fr;gap:38px}.gallery{max-width:400px;margin:auto}.hero{padding:36px 0}.hero p{font-size:16px}h1{font-size:clamp(34px,9vw,52px)}.actions{gap:18px;margin-top:22px;font-size:15px}.cta{padding:10px 18px}aside{padding:24px}nav a{padding:7px 11px}#features{padding-top:36px}footer{margin-top:32px}}
+</style></head>
+<body><div id="en"></div><div id="zh"></div>
+<header><a class="logo" href="./"><img src="icon.png" alt="" width="44" height="44">GoZen</a>
+<nav aria-label="语言 / Language"><a href="#zh" hreflang="zh-CN">中文</a><a href="#en" hreflang="en">English</a></nav></header>
 <main><section class="hero"><div><small>GOZEN　/　ANDROID</small>
-<h1>随时开一局，<br>静心看每一手。</h1>
-<p>在手机上和 AI 下围棋，断网也能练习和复盘。遇到值得研究的棋局，拍张照片就能接着推演。</p>
-<a class="cta" href="#features">看看怎么玩　↓</a></div>
-<svg class="board" viewBox="0 0 400 400" aria-hidden="true">
+<h1><span lang="zh-CN">离线下一局，<br><em>看懂每一手。</em></span><span lang="en">Play Go offline.<br><em>Review every move.</em></span></h1>
+<p><span lang="zh-CN">选一个合适的 AI 对手，或拍下眼前的棋盘继续推演。对弈、识别和复盘都在手机上完成，无需注册，也没有广告。</span><span lang="en">Choose an AI opponent or photograph a board to explore the next move. Play, scan and review on your phone, even offline. No ads or sign-up.</span></p>
+<div class="actions"><a class="cta" href="#features"><span lang="zh-CN">探索功能　↓</span><span lang="en">Explore　↓</span></a><a href="privacy.html" lang="zh-CN">隐私政策</a><a href="privacy.html#en" lang="en">Privacy Policy</a></div></div>
+<figure><svg class="board" viewBox="0 0 400 400" aria-hidden="true">
 <defs>
 <pattern id="grid" width="42" height="42" x="32" y="32" patternUnits="userSpaceOnUse"><path d="M0 42V0H42" stroke="#674427" stroke-width="2" fill="none"/></pattern>
 <radialGradient id="black" cx=".32" cy=".24" r=".75"><stop stop-color="#545756"/><stop offset="1" stop-color="#0b1010"/></radialGradient>
@@ -21,10 +54,53 @@
 <g style="filter:drop-shadow(1px 3px 2px #432b1977)">
 <use href="#b" x="116" y="116"/><use href="#w" x="284" y="116"/><use href="#b" x="284" y="284"/><use href="#w" x="116" y="284"/>
 <use href="#b" x="158" y="242"/><use href="#w" x="116" y="242"/><use href="#b" x="158" y="200"/><use href="#w" x="200" y="242"/><use href="#b" x="200" y="200"/><use href="#w" x="242" y="200"/><use href="#b" x="242" y="158"/><use href="#w" x="284" y="200"/><use href="#b" x="200" y="116"/></g>
-<circle cx="200" cy="116" r="7" stroke="#f3cc94" stroke-width="2" fill="none"/></svg></section>
-<section id="features"><h2>从第一手到局后复盘</h2>
-<p>无需注册，没有广告。一个人可以做死活题，也可以和朋友同屏下棋，或在同一局域网里各用一台手机对弈。</p>
-<div class="gallery"><img src="play.png" alt="离线围棋对弈"><img loading="lazy" src="scan.png" alt="拍照识别棋盘"><img loading="lazy" src="review.png" alt="AI 复盘"></div></section>
-<article id="english" lang="en"><small>GOZEN FOR ANDROID</small><h2>Play Go offline. Revisit every move.</h2><p>Choose an AI opponent, solve life-and-death puzzles or photograph a board to explore the next move. Play a friend on one phone or over a local network. AI review runs on your device, even offline. No ads or sign-up.</p><a href="privacy.html#en">Privacy Policy →</a></article></main>
-<footer><a href="mailto:ryan_tag@outlook.com">联系 SmallOrange</a> <a href="privacy.html">隐私政策 · Privacy Policy</a></footer></body></html>
-
+<circle id="last" cx="200" cy="116" r="7" stroke="#f3cc94" stroke-width="2" fill="none"/></svg>
+<figcaption class="controls" hidden><button id="back" type="button">←</button><output aria-live="polite"></output><button id="next" type="button">→</button></figcaption></figure></section>
+<section id="features"><small>01 — 03　/　GOZEN</small><h2><span lang="zh-CN">从实战到复盘</span><span lang="en">From play to review</span></h2>
+<div class="gallery">
+<figure><a href="play.png"><img width="1080" height="1920" loading="lazy" src="play.png" alt="离线对弈" data-en="Play offline (Chinese screenshot)"></a><figcaption><h3><span lang="zh-CN">离线对弈</span><span lang="en">Play offline</span></h3><p><span lang="zh-CN">调整 AI 棋力，随时开局。也可以和朋友同屏下棋，或在同一局域网里各用一台手机。</span><span lang="en">Set the AI strength or play a friend on one screen or over a local network.</span></p></figcaption></figure>
+<figure><a href="scan.png"><img width="1080" height="1920" loading="lazy" src="scan.png" alt="拍照识别" data-en="Scan a board (Chinese screenshot)"></a><figcaption><h3><span lang="zh-CN">拍照识别</span><span lang="en">Scan a board</span></h3><p><span lang="zh-CN">对准棋盘拍照，或从相册选一张棋图。核对棋子的位置，再接着走。</span><span lang="en">Take a photo or choose a board image. Check the stones before playing on.</span></p></figcaption></figure>
+<figure><a href="review.png"><img width="1080" height="1920" loading="lazy" src="review.png" alt="AI 复盘" data-en="Review with AI (Chinese screenshot)"></a><figcaption><h3><span lang="zh-CN">AI 复盘</span><span lang="en">Review with AI</span></h3><p><span lang="zh-CN">回到改变局势的那一手，比较 AI 推荐的下法，在棋盘上试走不同变化。</span><span lang="en">Revisit a turning point, compare AI suggestions and try another sequence.</span></p></figcaption></figure>
+</div></section>
+<aside><h2><span lang="zh-CN">棋谱保存在你的设备上</span><span lang="en">Your games stay on your device</span></h2><p><span lang="zh-CN">棋谱和练习进度保存在本机。换手机前，记得导出想保留的棋谱。局域网对弈会与对方同步棋局，购买或恢复 Pro 需要连接 Google Play。</span><span lang="en">Games and practice progress are saved locally. Export games before changing phones. Local multiplayer syncs moves with your opponent. Buying or restoring Pro requires Google Play.</span></p><a href="privacy.html" lang="zh-CN">隐私政策</a><a href="privacy.html#en" lang="en">Privacy Policy</a></aside>
+</main><footer><a href="mailto:ryan_tag@outlook.com"><span lang="zh-CN">联系 SmallOrange</span><span lang="en">Contact SmallOrange</span> ↗</a><a href="privacy.html" lang="zh-CN">隐私政策</a><a href="privacy.html#en" lang="en">Privacy Policy</a></footer>
+<script>
+const stones = [...document.querySelectorAll('.board use')];
+const marker = document.querySelector('#last');
+const back = document.querySelector('#back'), next = document.querySelector('#next');
+let move = 9;
+function render() {
+  const en = location.hash === '#en';
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  document.title = en ? 'GoZen · Offline Go and AI review' : 'GoZen · 离线围棋与 AI 复盘';
+  document.querySelector('.logo').href = en ? '#en' : '#zh';
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === (en ? '#en' : '#zh')) a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  }
+  for (const img of document.querySelectorAll('[data-en]')) {
+    img.dataset.zh ||= img.alt;
+    img.alt = en ? img.dataset.en : img.dataset.zh;
+  }
+  stones.forEach((stone,i) => stone.style.display = i < move ? '' : 'none');
+  marker.style.display = move ? '' : 'none';
+  if (move) {
+    for (const axis of ['x','y']) marker.setAttribute('c'+axis,stones[move-1].getAttribute(axis));
+    marker.setAttribute('stroke',move%2 ? '#f3cc94' : '#85452a');
+  }
+  back.disabled = move === 0;
+  next.disabled = move === stones.length;
+  back.setAttribute('aria-label',en ? 'Previous move' : '上一手');
+  next.setAttribute('aria-label',en ? 'Next move' : '下一手');
+  document.querySelector('output').textContent = (en ? 'Demo · Move ' : '复盘示例 · 手数 ') + move + ' / ' + stones.length;
+}
+back.onclick = () => { move--; render(); };
+next.onclick = () => { move++; render(); };
+document.querySelector('.controls').hidden = false;
+document.querySelector('.cta').onclick = event => {
+  event.preventDefault();
+  document.querySelector('#features').scrollIntoView();
+};
+window.addEventListener('hashchange',render);
+render();
+</script></body></html>
